@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "GatewayChecks.partition_coordinates",
+      "signature": "theorem partition_coordinates :\n  ∀ n : ℕ, ∃ e : PaddedPartition n ≃ DChamber n,\n    ∀ (p : PaddedPartition n) (i : Fin n), (e p).val i = p.val i.rev + i.val",
+      "signature_token_sha256": "1a9b8f566f9ed765434da7b0f29aea1d1b28f44427d90929e7f02a1d0d67b46a",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.poissonLink_determinant",
+      "signature": "theorem poissonLink_determinant :\n  ∀ (n : ℕ) (x : CChamber n) (y : DChamber n), CollisionFree x →\n    poissonLinkMass x y = vandermonde (dReal y) / vandermonde x.val *\n      (Matrix.of fun i j : Fin n => poissonMass (x.val i) (y.val j)).det",
+      "signature_token_sha256": "1ca6787dfd242252f1aa08a78a7fd4b9061cc64738e9554bd58b53c7de0f25f1",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.poissonLinkScaled_determinant",
+      "signature": "theorem poissonLinkScaled_determinant :\n  ∀ (n : ℕ) (σ : ℝ≥0), 0 < σ → ∀ (x : CChamber n) (y : DChamber n), CollisionFree x →\n    poissonLinkMass (dilate σ x) y =\n      ((σ : ℝ) ^ degree n)⁻¹ * vandermonde (dReal y) / vandermonde x.val *\n        (Matrix.of fun i j : Fin n => poissonMass ((σ : ℝ) * x.val i) (y.val j)).det",
+      "signature_token_sha256": "6ac25aeda32829dc8fe411306319c18f74305176815e2e5dd16cff0596dcaf37",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.proposition12",
+      "signature": "theorem proposition12 :\n  (∀ n : ℕ, 0 < n → IsFellerMarkov (poissonLink n)) ∧\n  ∀ (n : ℕ) (β : ℝ), 0 < n → 0 < β → IsFellerMarkov (gammaLink n β)",
+      "signature_token_sha256": "e44158c5b49b27a624f6d2a18f000839c714bb0d4eca11ae8432d7ff3d80fcbf",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.proposition13",
+      "signature": "theorem proposition13 :\n  ∀ (n : ℕ) (β : ℝ), 0 < n → 0 < β →\n    IsFellerMarkovSemigroup (nonstationaryC n β) ∧\n    IsFellerMarkovSemigroup (nonstationaryD n β) ∧\n    ∀ t : ℝ≥0, 0 < t → HasContinuousDetDensity (nonstationaryC n β t) β 1 t",
+      "signature_token_sha256": "34f63ef29757260b236a4e32138ce33083c3ac61ff155f855ce1505fbc527fca",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.theorem14",
+      "signature": "theorem theorem14 :\n  ∀ (n : ℕ) (β : ℝ), 0 < n → 0 < β → ∀ t : ℝ≥0,\n    poissonLink n ∘ₖ nonstationaryC n β t = nonstationaryD n β t ∘ₖ poissonLink n ∧\n    gammaLink n β ∘ₖ nonstationaryD n β t = nonstationaryC n β t ∘ₖ gammaLink n β",
+      "signature_token_sha256": "399bdd7e58a3a651eda394216d469588c74bc6b3e7eb38cee798fb6ee44a95b9",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.remark16",
+      "signature": "theorem remark16 :\n  ∀ (n : ℕ) (β : ℝ), 0 < n → 0 < β →\n    gammaLink n β ∘ₖ poissonLink n = nonstationaryC n β 1 ∧\n    poissonLink n ∘ₖ gammaLink n β = nonstationaryD n β 1",
+      "signature_token_sha256": "eb21445939d006a22ab3dbbab81accc0b1c3d33f3bab0e3c0aafaacfe47ced79",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.proposition17",
+      "signature": "theorem proposition17 :\n  ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0), 0 < n → 0 < β → 0 < σ →\n    IsFellerMarkov (poissonLinkScaled n σ) ∧\n    IsFellerMarkovSemigroup (stationaryC n β) ∧\n    IsFellerMarkovSemigroup (stationaryD n β σ) ∧\n    ∀ t : ℝ≥0, 0 < t →\n      HasContinuousDetDensity (stationaryC n β t) β (decay t) (1 - decay t)",
+      "signature_token_sha256": "a6def2e6e84e77285f87121043496e1afd9cc14e7905f4e63a2de9b6d6434d70",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.theorem18",
+      "signature": "theorem theorem18 :\n  ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0), 0 < n → 0 < β → 0 < σ → ∀ t : ℝ≥0,\n    poissonLinkScaled n σ ∘ₖ stationaryC n β t = stationaryD n β σ t ∘ₖ poissonLinkScaled n σ",
+      "signature_token_sha256": "0f9b5e36dd0c6e9dfe9d744d2d67f799528ae15d9c55de312f2fd9bd5727d34e",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.proposition110",
+      "signature": "theorem proposition110 :\n  ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0), 0 < n → 0 < β → 0 < σ →\n    IsProbabilityMeasure (laguerre n β) ∧\n    IsInvariant (stationaryC n β) (laguerre n β) ∧\n    IsProbabilityMeasure (meixner n β σ) ∧\n    IsInvariant (stationaryD n β σ) (meixner n β σ) ∧\n    ∀ μ : Measure (DChamber n), IsProbabilityMeasure μ →\n      IsInvariant (stationaryD n β σ) μ → μ = meixner n β σ",
+      "signature_token_sha256": "fdf9c6e895c5f7c33be60f4981261d919500f71c6f3d0473bfd0b9d029f9f6f5",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.proposition112",
+      "signature": "theorem proposition112 :\n  ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0), 0 < n → 0 < β → 0 < σ →\n    poissonLinkScaled n σ ∘ₘ laguerre n β = meixner n β σ",
+      "signature_token_sha256": "60e8701322398a05f70f5ad54be32407ddf630375320de378aa7213f9a747704",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.remark16_commutes",
+      "signature": "theorem remark16_commutes (n : ℕ) (β : ℝ) (hn : 0 < n) (hβ : 0 < β) (t : ℝ≥0) :\n    nonstationaryC n β t ∘ₖ (gammaLink n β ∘ₖ poissonLink n) =\n      (gammaLink n β ∘ₖ poissonLink n) ∘ₖ nonstationaryC n β t",
+      "signature_token_sha256": "fb5bbeae250a16120c98fe798458db53dfa6d8bf2e8b30eb0025c8e7ac071977",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "GatewayChecks.laguerre_uniqueInvariant",
+      "signature": "theorem laguerre_uniqueInvariant (n : ℕ) {β : ℝ} (hn : 0 < n) (hβ : 0 < β)\n    (μ : Measure (CChamber n)) (hμ : IsProbabilityMeasure μ)\n    (hInv : ∀ t : ℝ≥0, stationaryC n β t ∘ₘ μ = μ) : μ = laguerre n β",
+      "signature_token_sha256": "a352dde877eecd5b9694e301242e50968a79e6b2b16c9ca4f4f20bd4ee2c0d69",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "defining_sources": [
+    "LeanGateway/Chamber.lean",
+    "LeanGateway/Kernels.lean",
+    "LeanGateway/Statements.lean"
+  ]
+}

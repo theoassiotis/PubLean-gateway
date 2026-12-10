@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "library": "inverse-wishart",
+  "source_sha256": "41dd9bbd3bc1503e9f46519598896ec00688f825425afe94857837380dd897b7",
+  "license": "Apache-2.0"
+}

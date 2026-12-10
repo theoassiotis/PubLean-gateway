@@ -1,0 +1,10 @@
+Initial direct bwrap smoke probe under the Cloud command wrapper, exit 1
+bwrap: setting up uid map: Read-only file system
+
+The same native bwrap smoke probe, exit 0
+
+First native Comparator attempt without the outer mount namespace, exit 1
+lake --no-ansi comparator --config comparators/comparator.json
+bwrap: Can't create file /run/user: Read-only file system
+error: Child exited with 1
+Resolving dependencies

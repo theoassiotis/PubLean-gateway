@@ -1,0 +1,29 @@
+{
+  "challenge_module": "GatewayChecks.Challenge",
+  "solution_module": "GatewayChecks.Solution",
+  "theorem_names": [
+    "GatewayChecks.partition_coordinates",
+    "GatewayChecks.poissonLink_determinant",
+    "GatewayChecks.poissonLinkScaled_determinant",
+    "GatewayChecks.proposition12",
+    "GatewayChecks.proposition13",
+    "GatewayChecks.theorem14",
+    "GatewayChecks.remark16",
+    "GatewayChecks.proposition17",
+    "GatewayChecks.theorem18",
+    "GatewayChecks.proposition110",
+    "GatewayChecks.proposition112",
+    "GatewayChecks.remark16_commutes",
+    "GatewayChecks.laguerre_uniqueInvariant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

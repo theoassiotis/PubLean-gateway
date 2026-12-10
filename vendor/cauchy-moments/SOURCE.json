@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "library": "cauchy-moments",
+  "source_sha256": "80c3ae4d8a6f7b628f5a250c363c980414e0b173fbaf69c1df63c55de2b4b8c9",
+  "license": "Apache-2.0"
+}

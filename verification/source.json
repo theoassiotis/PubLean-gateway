@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "paper": {
+    "title": "On a gateway between the Laguerre process and dynamics on partitions",
+    "arxiv": "1903.01265v2",
+    "date": "2020-02-15",
+    "url": "https://arxiv.org/abs/1903.01265v2"
+  },
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathematical_source_sha256": "6c290bd23ac287e2e2eefecc0bb12612cf999eb0fb6242d79fd215f9d61b2236",
+  "external_packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "local_packages": [
+    {
+      "name": "leanISDE",
+      "path": "vendor/isde"
+    },
+    {
+      "name": "detStructures",
+      "path": "vendor/det-structures"
+    },
+    {
+      "name": "leanExactSolIPS",
+      "path": "vendor/exact-sol-ips"
+    },
+    {
+      "name": "«lean-inverse-Wishart»",
+      "path": "vendor/inverse-wishart"
+    },
+    {
+      "name": "orbitalBetaRandomEntireCompat",
+      "path": "vendor/orbital-beta/compat/random-entire"
+    },
+    {
+      "name": "huaPickrellDiffusions",
+      "path": "vendor/hua-pickrell-diffusions"
+    },
+    {
+      "name": "leanInterlacingDiffusions",
+      "path": "vendor/interlacing-diffusions"
+    },
+    {
+      "name": "«lean-orbital-beta»",
+      "path": "vendor/orbital-beta"
+    },
+    {
+      "name": "matrixBougerol",
+      "path": "vendor/matrix-bougerol"
+    },
+    {
+      "name": "laguerrePilot",
+      "path": "vendor/laguerre-intertwinings"
+    },
+    {
+      "name": "cauchyMoments",
+      "path": "vendor/cauchy-moments"
+    }
+  ],
+  "historical_evidence": {
+    "mathematics": "Executable token identity with recorded inputs, including bundled companion sources.",
+    "packaged_resolution": "Not compiled in this snapshot."
+  }
+}

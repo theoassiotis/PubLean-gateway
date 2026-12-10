@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this formalisation."
+title: "Laguerre gateways in Lean"
+type: software
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "On a gateway between the Laguerre process and dynamics on partitions"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2020
+  url: "https://arxiv.org/abs/1903.01265v2"

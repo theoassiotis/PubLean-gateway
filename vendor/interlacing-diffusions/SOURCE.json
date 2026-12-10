@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "library": "interlacing-diffusions",
+  "source_sha256": "e9048288bcb87c11168a7ac3ba4e54478d5b40651179bf816dbda9dae94b81ac",
+  "license": "Apache-2.0"
+}

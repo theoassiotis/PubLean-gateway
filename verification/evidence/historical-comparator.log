@@ -1,0 +1,85 @@
+Cloud command excerpts. Replayed upstream warnings and hints are omitted.
+
+=== Isolated ordinary build ===
+Invocation: lake --no-ansi build
+Exit status: 0
+
+Build completed successfully (4745 jobs).
+
+=== Ordinary build, solution build and separate axiom audit ===
+Invocation: comparators/verify.sh build
+Exit status: 0
+
+lake --no-ansi build
+Build completed successfully (4745 jobs).
+lake --no-ansi build GatewayChecks.Solution
+Build completed successfully (4745 jobs).
+lake env lean -DautoImplicit=false GatewayChecks/AxiomAudit.lean
+Audited 1619 declarations (13 solutions). Axioms [Quot.sound, Classical.choice, propext].
+
+=== Ordinary solution-module replay ===
+Invocation: comparators/verify.sh replay
+Exit status: 0
+
+lake env leanchecker -v GatewayChecks.Solution
+replaying GatewayChecks.Solution
+
+=== Sandboxed Lake Comparator ===
+Invocation: comparators/verify.sh comparator (sandbox wrapper in VERIFICATION.md)
+Exit status: 0
+
+lake --no-ansi comparator --config comparators/comparator.json
+Resolving dependencies
+Building GatewayChecks.Challenge
+warning: GatewayChecks/Challenge.lean:16:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:21:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:27:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:34:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:39:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:46:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:52:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:58:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:67:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:72:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:82:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:88:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:94:8: declaration uses `sorry`
+Build completed successfully (2876 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GatewayChecks.partition_coordinates, GatewayChecks.poissonLink_determinant, GatewayChecks.poissonLinkScaled_determinant, GatewayChecks.proposition12, GatewayChecks.proposition13, GatewayChecks.theorem14, GatewayChecks.remark16, GatewayChecks.proposition17, GatewayChecks.theorem18, GatewayChecks.proposition110, GatewayChecks.proposition112, GatewayChecks.remark16_commutes, GatewayChecks.laguerre_uniqueInvariant, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from GatewayChecks.Challenge
+Building GatewayChecks.Solution
+Build completed successfully (4745 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GatewayChecks.partition_coordinates, GatewayChecks.poissonLink_determinant, GatewayChecks.poissonLinkScaled_determinant, GatewayChecks.proposition12, GatewayChecks.proposition13, GatewayChecks.theorem14, GatewayChecks.remark16, GatewayChecks.proposition17, GatewayChecks.theorem18, GatewayChecks.proposition110, GatewayChecks.proposition112, GatewayChecks.remark16_commutes, GatewayChecks.laguerre_uniqueInvariant, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from GatewayChecks.Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+=== Sandboxed Lake Comparator ===
+Invocation: comparators/verify.sh nanoda (sandbox wrapper in VERIFICATION.md)
+Exit status: 0
+
+lake --no-ansi comparator --config comparators/comparator-nanoda.json
+Resolving dependencies
+Building GatewayChecks.Challenge
+warning: GatewayChecks/Challenge.lean:16:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:21:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:27:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:34:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:39:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:46:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:52:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:58:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:67:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:72:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:82:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:88:8: declaration uses `sorry`
+warning: GatewayChecks/Challenge.lean:94:8: declaration uses `sorry`
+Build completed successfully (2876 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GatewayChecks.partition_coordinates, GatewayChecks.poissonLink_determinant, GatewayChecks.poissonLinkScaled_determinant, GatewayChecks.proposition12, GatewayChecks.proposition13, GatewayChecks.theorem14, GatewayChecks.remark16, GatewayChecks.proposition17, GatewayChecks.theorem18, GatewayChecks.proposition110, GatewayChecks.proposition112, GatewayChecks.remark16_commutes, GatewayChecks.laguerre_uniqueInvariant, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from GatewayChecks.Challenge
+Building GatewayChecks.Solution
+Build completed successfully (4745 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GatewayChecks.partition_coordinates, GatewayChecks.poissonLink_determinant, GatewayChecks.poissonLinkScaled_determinant, GatewayChecks.proposition12, GatewayChecks.proposition13, GatewayChecks.theorem14, GatewayChecks.remark16, GatewayChecks.proposition17, GatewayChecks.theorem18, GatewayChecks.proposition110, GatewayChecks.proposition112, GatewayChecks.remark16_commutes, GatewayChecks.laguerre_uniqueInvariant, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from GatewayChecks.Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
