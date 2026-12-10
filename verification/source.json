@@ -103,6 +103,6 @@
   ],
   "historical_evidence": {
     "mathematics": "Executable token identity with recorded inputs, including bundled companion sources.",
-    "packaged_resolution": "Not compiled in this snapshot."
+    "packaged_resolution": "Compiled in the separate clean Cloud build recorded in verification/evidence/clean-build.json; historical comparator logs cover the original resolution."
   }
 }

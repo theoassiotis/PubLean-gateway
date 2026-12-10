@@ -1,0 +1,156 @@
+{
+  "source_commit": "e35f7f72df6cecc583d35a1a0d30966be1dc4db1",
+  "started_utc": "2026-12-10T12:47:36.119942+00:00",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "platform": "Linux 6.18.64 x86_64",
+  "python": "Python 3.12.14",
+  "lean_num_threads": 2,
+  "root_and_companion_olean_count_before_build": 0,
+  "public_dependency_pins": [
+    {
+      "name": "mathlib",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ],
+  "standard_public_cache_attempt": {
+    "exit_status": 1,
+    "downloaded_files": 0,
+    "reason": "Network proxy blocked cache.mathlib.org (HTTP CONNECT 403)."
+  },
+  "steps": [
+    {
+      "name": "ordinary-build",
+      "command": [
+        "lake",
+        "--no-cache",
+        "build"
+      ],
+      "started_utc": "2026-12-10T12:47:36.167997+00:00",
+      "exit_status": 0,
+      "elapsed_seconds": 6075.834,
+      "completed_utc": "2026-12-10T14:28:52.002666+00:00"
+    },
+    {
+      "name": "solution-build",
+      "command": [
+        "lake",
+        "--no-cache",
+        "build",
+        "GatewayChecks.Solution"
+      ],
+      "started_utc": "2026-12-10T14:28:52.006537+00:00",
+      "exit_status": 0,
+      "elapsed_seconds": 8.649,
+      "completed_utc": "2026-12-10T14:29:00.655778+00:00"
+    },
+    {
+      "name": "statement-axiom-check",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "verification/Check.lean"
+      ],
+      "started_utc": "2026-12-10T14:29:00.656253+00:00",
+      "exit_status": 0,
+      "elapsed_seconds": 6.769,
+      "completed_utc": "2026-12-10T14:29:07.424900+00:00"
+    }
+  ],
+  "completed_utc": "2026-12-10T14:29:07.425406+00:00",
+  "tracked_files_unchanged_after_build": true,
+  "root_olean_count_after_build": 75,
+  "companion_olean_count_after_build": 540,
+  "schema": 1,
+  "checked_solution_declarations": [
+    "GatewayChecks.partition_coordinates",
+    "GatewayChecks.poissonLink_determinant",
+    "GatewayChecks.poissonLinkScaled_determinant",
+    "GatewayChecks.proposition12",
+    "GatewayChecks.proposition13",
+    "GatewayChecks.theorem14",
+    "GatewayChecks.remark16",
+    "GatewayChecks.proposition17",
+    "GatewayChecks.theorem18",
+    "GatewayChecks.proposition110",
+    "GatewayChecks.proposition112",
+    "GatewayChecks.remark16_commutes",
+    "GatewayChecks.laguerre_uniqueInvariant"
+  ],
+  "import_path_isolation": {
+    "verified": true,
+    "scope": "Effective LEAN_PATH and LEAN_SRC_PATH entries lie within the isolated source checkout or isolated toolchain."
+  },
+  "source_archive_sha256": "5d6832fa7f53656ab78b5db9e4b68c33be5501bee6312dcc50d86394c8cd8457",
+  "source_inventory_sha256": "1895e8bbe3412aa63cd409bc8a275afcc3bdca6d429007dc37eb4164de0532fc",
+  "mathematical_source_sha256": "6c290bd23ac287e2e2eefecc0bb12612cf999eb0fb6242d79fd215f9d61b2236",
+  "source_check": {
+    "command": [
+      "python3",
+      "-B",
+      "verification/check.py"
+    ],
+    "exit_status": 0,
+    "scope": "File inventory, lexical contracts, 13 signatures, dependency pins and paths, available imports and documentation links."
+  },
+  "axiom_audit": {
+    "declarations": 1619,
+    "solution_declarations": 13,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "not_run": [
+    "Fresh Comparator",
+    "Nanoda rerun",
+    "standalone kernel export/replay",
+    "Lean4Lean",
+    "GitHub Actions"
+  ],
+  "ordinary_build_warning_count": 141,
+  "evidence_excerpt_policy": "Ordinary build progress and warning messages omitted; exact final build summaries and full statement/axiom consumer output retained."
+}

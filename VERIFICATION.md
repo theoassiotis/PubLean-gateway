@@ -27,7 +27,17 @@ bash scripts/verify-comparator.sh --independent
 ```
 
 The first command builds the library and checks statement consumers and
-the transitive axiom closure. The permitted axioms are `propext`,
+the transitive axiom closure. If the public Mathlib artifact cache is
+unavailable, the same compiled checks can be run from pinned dependency
+sources with:
+
+```bash
+lake --no-cache build
+lake --no-cache build GatewayChecks.Solution
+lake env lean -DautoImplicit=false verification/Check.lean
+```
+
+The permitted axioms are `propext`,
 `Classical.choice`, and `Quot.sound`. It rejects a challenge import
 in the solution audit.
 

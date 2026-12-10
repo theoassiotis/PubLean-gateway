@@ -1,0 +1,101 @@
+Clean Cloud verification
+Source commit: e35f7f72df6cecc583d35a1a0d30966be1dc4db1
+Lean: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Platform: Linux 6.18.64 x86_64
+
+PASS file inventory and hashes (2769 files)
+PASS Lean lexical contracts and import availability (2689 files)
+PASS 13 challenge/solution signatures and isolated placeholders
+PASS public dependency pins, local path closure and documentation links
+
+$ lake --no-cache build
+Build completed successfully (4745 jobs).
+Exit status: 0
+Elapsed seconds: 6075.834
+
+$ lake --no-cache build GatewayChecks.Solution
+Build completed successfully (4745 jobs).
+Exit status: 0
+Elapsed seconds: 8.649
+
+$ lake env lean -DautoImplicit=false verification/Check.lean
+GatewayChecks.partition_coordinates : ∀ (n : ℕ), ∃ e, ∀ (p : PaddedPartition n) (i : Fin n), ↑(e p) i = ↑p i.rev + ↑i
+'GatewayChecks.partition_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.poissonLink_determinant : ∀ (n : ℕ) (x : CChamber n) (y : DChamber n),
+  CollisionFree x →
+    poissonLinkMass x y = vandermonde (dReal y) / vandermonde ↑x * (Matrix.of fun i j => poissonMass (↑x i) (↑y j)).det
+'GatewayChecks.poissonLink_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.poissonLinkScaled_determinant : ∀ (n : ℕ) (σ : ℝ≥0),
+  0 < σ →
+    ∀ (x : CChamber n) (y : DChamber n),
+      CollisionFree x →
+        poissonLinkMass (dilate σ x) y =
+          (↑σ ^ degree n)⁻¹ * vandermonde (dReal y) / vandermonde ↑x *
+            (Matrix.of fun i j => poissonMass (↑σ * ↑x i) (↑y j)).det
+'GatewayChecks.poissonLinkScaled_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.proposition12 : (∀ (n : ℕ), 0 < n → IsFellerMarkov (poissonLink n)) ∧
+  ∀ (n : ℕ) (β : ℝ), 0 < n → 0 < β → IsFellerMarkov (gammaLink n β)
+'GatewayChecks.proposition12' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.proposition13 : ∀ (n : ℕ) (β : ℝ),
+  0 < n →
+    0 < β →
+      IsFellerMarkovSemigroup (nonstationaryC n β) ∧
+        IsFellerMarkovSemigroup (nonstationaryD n β) ∧
+          ∀ (t : ℝ≥0), 0 < t → HasContinuousDetDensity (nonstationaryC n β t) β 1 t
+'GatewayChecks.proposition13' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.theorem14 : ∀ (n : ℕ) (β : ℝ),
+  0 < n →
+    0 < β →
+      ∀ (t : ℝ≥0),
+        poissonLink n ∘ₖ nonstationaryC n β t = nonstationaryD n β t ∘ₖ poissonLink n ∧
+          gammaLink n β ∘ₖ nonstationaryD n β t = nonstationaryC n β t ∘ₖ gammaLink n β
+'GatewayChecks.theorem14' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.remark16 : ∀ (n : ℕ) (β : ℝ),
+  0 < n →
+    0 < β →
+      gammaLink n β ∘ₖ poissonLink n = nonstationaryC n β 1 ∧ poissonLink n ∘ₖ gammaLink n β = nonstationaryD n β 1
+'GatewayChecks.remark16' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.proposition17 : ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0),
+  0 < n →
+    0 < β →
+      0 < σ →
+        IsFellerMarkov (poissonLinkScaled n σ) ∧
+          IsFellerMarkovSemigroup (stationaryC n β) ∧
+            IsFellerMarkovSemigroup (stationaryD n β σ) ∧
+              ∀ (t : ℝ≥0), 0 < t → HasContinuousDetDensity (stationaryC n β t) β (decay t) (1 - decay t)
+'GatewayChecks.proposition17' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.theorem18 : ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0),
+  0 < n →
+    0 < β →
+      0 < σ → ∀ (t : ℝ≥0), poissonLinkScaled n σ ∘ₖ stationaryC n β t = stationaryD n β σ t ∘ₖ poissonLinkScaled n σ
+'GatewayChecks.theorem18' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.proposition110 : ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0),
+  0 < n →
+    0 < β →
+      0 < σ →
+        IsProbabilityMeasure (laguerre n β) ∧
+          IsInvariant (stationaryC n β) (laguerre n β) ∧
+            IsProbabilityMeasure (meixner n β σ) ∧
+              IsInvariant (stationaryD n β σ) (meixner n β σ) ∧
+                ∀ (μ : Measure (DChamber n)),
+                  IsProbabilityMeasure μ → IsInvariant (stationaryD n β σ) μ → μ = meixner n β σ
+'GatewayChecks.proposition110' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.proposition112 : ∀ (n : ℕ) (β : ℝ) (σ : ℝ≥0),
+  0 < n → 0 < β → 0 < σ → ⇑(poissonLinkScaled n σ) ∘ₘ laguerre n β = meixner n β σ
+'GatewayChecks.proposition112' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.remark16_commutes : ∀ (n : ℕ) (β : ℝ),
+  0 < n →
+    0 < β →
+      ∀ (t : ℝ≥0),
+        nonstationaryC n β t ∘ₖ (gammaLink n β ∘ₖ poissonLink n) =
+          gammaLink n β ∘ₖ poissonLink n ∘ₖ nonstationaryC n β t
+'GatewayChecks.remark16_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+GatewayChecks.laguerre_uniqueInvariant : ∀ (n : ℕ) {β : ℝ},
+  0 < n →
+    0 < β →
+      ∀ (μ : Measure (CChamber n)),
+        IsProbabilityMeasure μ → (∀ (t : ℝ≥0), ⇑(stationaryC n β t) ∘ₘ μ = μ) → μ = laguerre n β
+'GatewayChecks.laguerre_uniqueInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 1619 declarations (13 solutions). Axioms [Quot.sound, Classical.choice, propext].
+Exit status: 0
+Elapsed seconds: 6.769
